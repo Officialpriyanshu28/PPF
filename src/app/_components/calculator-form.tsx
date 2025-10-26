@@ -80,43 +80,43 @@ export function CalculatorForm({ onSubmit }: CalculatorFormProps) {
                   <TabsTrigger value="maturity"><Calculator className="mr-2 h-4 w-4" /> Maturity</TabsTrigger>
                   <TabsTrigger value="goal"><Target className="mr-2 h-4 w-4"/> Goal</TabsTrigger>
                 </TabsList>
+                <TabsContent value="maturity" className="mt-6">
+                  <FormField
+                    control={form.control}
+                    name="investmentAmount"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="flex items-center"><Banknote className="mr-2 h-4 w-4 text-primary" />Annual Investment</FormLabel>
+                        <FormControl>
+                          <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
+                        </FormControl>
+                        <FormDescription>Min: ₹500, Max: ₹1,50,000. Monthly max: ₹12,500.</FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </TabsContent>
+                <TabsContent value="goal" className="mt-6">
+                  <FormField
+                    control={form.control}
+                    name="targetAmount"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="flex items-center"><Target className="mr-2 h-4 w-4 text-primary"/>Target Amount</FormLabel>
+                        <FormControl>
+                          <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
+                        </FormControl>
+                         <FormDescription>Your desired maturity amount.</FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </TabsContent>
               </Tabs>
             </FormItem>
           )}
         />
         
-        {calculationMode === 'maturity' ? (
-          <FormField
-            control={form.control}
-            name="investmentAmount"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="flex items-center"><Banknote className="mr-2 h-4 w-4 text-primary" />Annual Investment</FormLabel>
-                <FormControl>
-                  <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
-                </FormControl>
-                <FormDescription>Min: ₹500, Max: ₹1,50,000. Monthly max: ₹12,500.</FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        ) : (
-          <FormField
-            control={form.control}
-            name="targetAmount"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="flex items-center"><Target className="mr-2 h-4 w-4 text-primary"/>Target Amount</FormLabel>
-                <FormControl>
-                  <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
-                </FormControl>
-                 <FormDescription>Your desired maturity amount.</FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        )}
-
         <FormField
           control={form.control}
           name="frequency"
