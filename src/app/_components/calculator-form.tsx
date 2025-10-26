@@ -38,7 +38,7 @@ export const formSchema = z.object({
   investBefore5th: z.boolean().default(true),
   extensionOption: z.enum(['with', 'without']).default('with'),
 }).refine(data => {
-    if (data.frequency === 'yearly') {
+    if (data.frequency === 'yearly' && data.calculationMode === 'maturity') {
         return data.investmentAmount >= 500 && data.investmentAmount <= 150000;
     }
     return true;
@@ -46,8 +46,8 @@ export const formSchema = z.object({
     message: "Annual investment must be between ₹500 and ₹1,50,000",
     path: ["investmentAmount"],
 }).refine(data => {
-    if (data.frequency === 'monthly') {
-        return data.monthlyInvestment * 12 >= 500 && data.monthlyInvestment <= 12500;
+    if (data.frequency === 'monthly' && data.calculationMode === 'maturity') {
+        return data.monthlyInvestment * 12 >= 500 && data.monthlyInvestment * 12 <= 150000 && data.monthlyInvestment >= 42 && data.monthlyInvestment <= 12500;
     }
     return true;
 }, {
@@ -101,8 +101,8 @@ export function CalculatorForm({ onSubmit }: CalculatorFormProps) {
                   <TabsTrigger value="goal"><Target className="mr-2 h-4 w-4"/> Goal</TabsTrigger>
                 </TabsList>
                 <TabsContent value="maturity" className="mt-6">
-                 {frequency === 'yearly' ? (
-                    <FormField
+                   {frequency === 'yearly' ? (
+                     <FormField
                       control={form.control}
                       name="investmentAmount"
                       render={({ field }) => (
@@ -116,7 +116,7 @@ export function CalculatorForm({ onSubmit }: CalculatorFormProps) {
                         </FormItem>
                       )}
                     />
-                  ) : (
+                   ) : (
                     <FormField
                       control={form.control}
                       name="monthlyInvestment"
@@ -131,7 +131,7 @@ export function CalculatorForm({ onSubmit }: CalculatorFormProps) {
                         </FormItem>
                       )}
                     />
-                  )}
+                   )}
                 </TabsContent>
                 <TabsContent value="goal" className="mt-6">
                   <FormField
@@ -274,5 +274,3 @@ export function CalculatorForm({ onSubmit }: CalculatorFormProps) {
     </Form>
   );
 }
-
-    
