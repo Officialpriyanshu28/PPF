@@ -24,7 +24,7 @@ import {
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Calculator, Info, Target, Banknote, Calendar, Repeat, Percent, Briefcase } from 'lucide-react';
 
 export const formSchema = z.object({
@@ -91,68 +91,89 @@ export function CalculatorForm({ onSubmit }: CalculatorFormProps) {
           control={form.control}
           name="calculationMode"
           render={({ field }) => (
-            <FormItem>
-              <Tabs
-                value={field.value}
-                onValueChange={(value) => field.onChange(value as 'maturity' | 'goal')}
-              >
-                <TabsList className="grid w-full grid-cols-2">
-                  <TabsTrigger value="maturity"><Calculator className="mr-2 h-4 w-4" /> Maturity</TabsTrigger>
-                  <TabsTrigger value="goal"><Target className="mr-2 h-4 w-4"/> Goal</TabsTrigger>
-                </TabsList>
-                <TabsContent value="maturity" className="mt-6">
-                   {frequency === 'yearly' ? (
-                     <FormField
-                      control={form.control}
-                      name="investmentAmount"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="flex items-center"><Banknote className="mr-2 h-4 w-4 text-primary" />Annual Investment</FormLabel>
-                          <FormControl>
-                            <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
-                          </FormControl>
-                          <FormDescription>Min: ₹500, Max: ₹1,50,000.</FormDescription>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                   ) : (
-                    <FormField
-                      control={form.control}
-                      name="monthlyInvestment"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="flex items-center"><Banknote className="mr-2 h-4 w-4 text-primary" />Monthly Investment</FormLabel>
-                          <FormControl>
-                            <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
-                          </FormControl>
-                          <FormDescription>Min: ~₹42, Max: ₹12,500.</FormDescription>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                   )}
-                </TabsContent>
-                <TabsContent value="goal" className="mt-6">
-                  <FormField
-                    control={form.control}
-                    name="targetAmount"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="flex items-center"><Target className="mr-2 h-4 w-4 text-primary"/>Target Amount</FormLabel>
-                        <FormControl>
-                          <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
-                        </FormControl>
-                         <FormDescription>Your desired maturity amount.</FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </TabsContent>
-              </Tabs>
+            <FormItem className="space-y-3">
+              <FormLabel>Calculation Mode</FormLabel>
+              <FormControl>
+                <RadioGroup
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                  className="grid grid-cols-2 gap-4"
+                >
+                  <FormItem className="flex items-center space-x-3 space-y-0">
+                    <FormControl>
+                      <RadioGroupItem value="maturity" />
+                    </FormControl>
+                    <FormLabel className="font-normal flex items-center">
+                     <Calculator className="mr-2 h-4 w-4" /> Maturity
+                    </FormLabel>
+                  </FormItem>
+                  <FormItem className="flex items-center space-x-3 space-y-0">
+                    <FormControl>
+                      <RadioGroupItem value="goal" />
+                    </FormControl>
+                    <FormLabel className="font-normal flex items-center">
+                      <Target className="mr-2 h-4 w-4"/> Goal
+                    </FormLabel>
+                  </FormItem>
+                </RadioGroup>
+              </FormControl>
+              <FormMessage />
             </FormItem>
           )}
         />
+        
+        {calculationMode === 'maturity' && (
+          <>
+            {frequency === 'yearly' ? (
+              <FormField
+                control={form.control}
+                name="investmentAmount"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="flex items-center"><Banknote className="mr-2 h-4 w-4 text-primary" />Annual Investment</FormLabel>
+                    <FormControl>
+                      <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
+                    </FormControl>
+                    <FormDescription>Min: ₹500, Max: ₹1,50,000.</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            ) : (
+              <FormField
+                control={form.control}
+                name="monthlyInvestment"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="flex items-center"><Banknote className="mr-2 h-4 w-4 text-primary" />Monthly Investment</FormLabel>
+                    <FormControl>
+                      <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
+                    </FormControl>
+                    <FormDescription>Min: ~₹42, Max: ₹12,500.</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+          </>
+        )}
+
+        {calculationMode === 'goal' && (
+          <FormField
+            control={form.control}
+            name="targetAmount"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="flex items-center"><Target className="mr-2 h-4 w-4 text-primary"/>Target Amount</FormLabel>
+                <FormControl>
+                  <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
+                </FormControl>
+                  <FormDescription>Your desired maturity amount.</FormDescription>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
         
         <FormField
           control={form.control}
@@ -160,18 +181,30 @@ export function CalculatorForm({ onSubmit }: CalculatorFormProps) {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="flex items-center"><Repeat className="mr-2 h-4 w-4 text-primary"/>Investment Frequency</FormLabel>
-              <Tabs
-                value={field.value}
-                onValueChange={(value) => {
-                    const newFreq = value as 'yearly' | 'monthly';
-                    field.onChange(newFreq);
-                }}
-              >
-                <TabsList className="grid w-full grid-cols-2">
-                  <TabsTrigger value="yearly">Yearly</TabsTrigger>
-                  <TabsTrigger value="monthly">Monthly</TabsTrigger>
-                </TabsList>
-              </Tabs>
+               <FormControl>
+                <RadioGroup
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                  className="grid grid-cols-2 gap-4"
+                >
+                  <FormItem className="flex items-center space-x-3 space-y-0">
+                    <FormControl>
+                      <RadioGroupItem value="yearly" />
+                    </FormControl>
+                    <FormLabel className="font-normal">
+                      Yearly
+                    </FormLabel>
+                  </FormItem>
+                  <FormItem className="flex items-center space-x-3 space-y-0">
+                    <FormControl>
+                      <RadioGroupItem value="monthly" />
+                    </FormControl>
+                    <FormLabel className="font-normal">
+                      Monthly
+                    </FormLabel>
+                  </FormItem>
+                </RadioGroup>
+              </FormControl>
               <FormMessage />
             </FormItem>
           )}
@@ -267,10 +300,12 @@ export function CalculatorForm({ onSubmit }: CalculatorFormProps) {
           />
         )}
 
-        <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+        <Button type="submit" className="w-full">
           <Calculator className="mr-2 h-4 w-4" /> Calculate
         </Button>
       </form>
     </Form>
   );
 }
+
+    

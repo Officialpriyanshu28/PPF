@@ -1,3 +1,4 @@
+
 import type { YearDetail } from './calculator';
 import {
   Table,
@@ -30,7 +31,7 @@ export function YearWiseTable({ details }: YearWiseTableProps) {
       <CardContent>
         <div className="relative max-h-[500px] overflow-auto">
             <Table>
-                <TableHeader className='sticky top-0 bg-secondary'>
+                <TableHeader className='sticky top-0 bg-card z-10'>
                     <TableRow>
                     <TableHead className="w-[100px]">Year</TableHead>
                     <TableHead>Opening Balance</TableHead>
@@ -56,3 +57,5 @@ export function YearWiseTable({ details }: YearWiseTableProps) {
     </Card>
   );
 }
+
+    

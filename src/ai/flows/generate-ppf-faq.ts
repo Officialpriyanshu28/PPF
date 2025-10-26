@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -20,7 +21,7 @@ const GeneratePpfFaqInputSchema = z.object({
 export type GeneratePpfFaqInput = z.infer<typeof GeneratePpfFaqInputSchema>;
 
 const GeneratePpfFaqOutputSchema = z.object({
-  faq: z.string().describe('A list of frequently asked questions about PPF.'),
+  faq: z.string().describe('A list of frequently asked questions about PPF in markdown format. Each Q&A pair should be formatted like: **Q:** Question text... **A:** Answer text...'),
 });
 export type GeneratePpfFaqOutput = z.infer<typeof GeneratePpfFaqOutputSchema>;
 
@@ -45,7 +46,7 @@ Consider including questions about:
 * What is the minimum and maximum tenure for PPF?
 * What are the eligibility criteria for opening a PPF account?
 
-Output the FAQ as a list of questions and answers.`,
+Output the FAQ as a list of questions and answers in markdown format. Each Q&A pair should be formatted like: **Q:** Question text... **A:** Answer text...`,
 });
 
 const generatePpfFaqFlow = ai.defineFlow(
@@ -59,3 +60,5 @@ const generatePpfFaqFlow = ai.defineFlow(
     return output!;
   }
 );
+
+    
