@@ -22,11 +22,19 @@ function parseFaqMarkdown(faqString: string): { question: string; answer: string
 
 export async function Faq() {
   let faqs: { question: string; answer: string }[] = [];
-  try {
-    const response = await generatePpfFaq({ topic: 'Public Provident Fund in India' });
-    faqs = parseFaqMarkdown(response.faq);
-  } catch (error) {
-    console.error("Failed to generate FAQ:", error);
+  const useAiFaq = false; // Set to true to enable AI-powered FAQ
+
+  if (useAiFaq) {
+    try {
+      const response = await generatePpfFaq({ topic: 'Public Provident Fund in India' });
+      faqs = parseFaqMarkdown(response.faq);
+    } catch (error) {
+      console.error("Failed to generate FAQ:", error);
+      // Fallback to hardcoded FAQs if AI fails
+    }
+  }
+
+  if (faqs.length === 0) {
     faqs = [
         {
             question: "What is PPF?",
@@ -39,12 +47,16 @@ export async function Faq() {
         {
             question: "What are the rules for partial withdrawal from PPF?",
             answer: "Partial withdrawal from a PPF account is allowed from the 7th financial year onwards. The amount you can withdraw is limited to 50% of the balance at the end of the 4th year preceding the year of withdrawal, or 50% of the balance at the end of the preceding year, whichever is lower."
-        }
+        },
+        {
+            question: "What is the maximum investment amount in PPF?",
+            answer: "You can invest a maximum of ₹1,50,000 in a financial year."
+        },
+        {
+            question: "How is interest calculated in PPF?",
+            answer: "Interest is calculated on the minimum balance in the account between the 5th and the last day of each month. It is credited to the account at the end of the financial year."
+        },
     ];
-  }
-
-  if (!faqs.length) {
-    return null;
   }
 
   return (
