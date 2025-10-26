@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -21,6 +22,7 @@ export type CalculationResults = {
   maturityAmount: number;
   yearWiseDetails: YearDetail[];
   requiredAnnualInvestment?: number;
+  requiredMonthlyInvestment?: number;
 };
 
 export function Calculator() {
@@ -32,7 +34,8 @@ export function Calculator() {
     let totalInvested = 0;
     let totalInterest = 0;
     const yearWiseDetails: YearDetail[] = [];
-    const annualInvestment = investment;
+    
+    const annualInvestment = frequency === 'yearly' ? investment : investment * 12;
 
     for (let year = 1; year <= tenure; year++) {
       let depositedThisYear = 0;
@@ -88,8 +91,9 @@ export function Calculator() {
   
   const handleCalculate = (values: z.infer<typeof formSchema>) => {
     if (values.calculationMode === 'goal') {
-      let low = 500;
-      let high = 150000;
+      const isMonthly = values.frequency === 'monthly';
+      let low = isMonthly ? 42 : 500;
+      let high = isMonthly ? 12500 : 150000;
       let requiredInvestment = 0;
       let finalResults: CalculationResults | null = null;
 
@@ -111,11 +115,16 @@ export function Calculator() {
       }
       
       if(finalResults) {
-        setResults({ ...finalResults, requiredAnnualInvestment: Math.round(requiredInvestment) });
+        if(isMonthly) {
+            setResults({ ...finalResults, requiredMonthlyInvestment: Math.round(requiredInvestment) });
+        } else {
+            setResults({ ...finalResults, requiredAnnualInvestment: Math.round(requiredInvestment) });
+        }
       }
 
     } else {
-      const result = calculatePpf(values, values.investmentAmount);
+      const investment = values.frequency === 'yearly' ? values.investmentAmount : values.monthlyInvestment;
+      const result = calculatePpf(values, investment);
       setResults(result);
     }
   };
@@ -147,3 +156,5 @@ export function Calculator() {
     </section>
   );
 }
+
+    

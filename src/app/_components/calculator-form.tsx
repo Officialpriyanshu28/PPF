@@ -1,3 +1,4 @@
+
 "use client";
 
 import { z } from 'zod';
@@ -29,13 +30,31 @@ import { Calculator, Info, Target, Banknote, Calendar, Repeat, Percent, Briefcas
 export const formSchema = z.object({
   calculationMode: z.enum(['maturity', 'goal']).default('maturity'),
   investmentAmount: z.number().min(500, "Minimum investment is ₹500").max(150000, "Maximum investment is ₹1,50,000"),
+  monthlyInvestment: z.number().min(42, "Minimum monthly investment is ₹42").max(12500, "Maximum monthly investment is ₹12,500"),
   targetAmount: z.number().min(100000, "Target must be at least ₹1,00,000"),
   frequency: z.enum(['yearly', 'monthly']).default('yearly'),
   tenure: z.number().default(15),
   interestRate: z.number().min(0).default(7.1),
   investBefore5th: z.boolean().default(true),
   extensionOption: z.enum(['with', 'without']).default('with'),
+}).refine(data => {
+    if (data.frequency === 'yearly') {
+        return data.investmentAmount >= 500 && data.investmentAmount <= 150000;
+    }
+    return true;
+}, {
+    message: "Annual investment must be between ₹500 and ₹1,50,000",
+    path: ["investmentAmount"],
+}).refine(data => {
+    if (data.frequency === 'monthly') {
+        return data.monthlyInvestment * 12 >= 500 && data.monthlyInvestment <= 12500;
+    }
+    return true;
+}, {
+    message: "Monthly investment must be between ~₹42 and ₹12,500, and total annual investment should not exceed ₹1,50,000.",
+    path: ["monthlyInvestment"],
 });
+
 
 type CalculatorFormProps = {
   onSubmit: (values: z.infer<typeof formSchema>) => void;
@@ -47,6 +66,7 @@ export function CalculatorForm({ onSubmit }: CalculatorFormProps) {
     defaultValues: {
       calculationMode: 'maturity',
       investmentAmount: 50000,
+      monthlyInvestment: 5000,
       targetAmount: 5000000,
       frequency: 'yearly',
       tenure: 15,
@@ -81,20 +101,37 @@ export function CalculatorForm({ onSubmit }: CalculatorFormProps) {
                   <TabsTrigger value="goal"><Target className="mr-2 h-4 w-4"/> Goal</TabsTrigger>
                 </TabsList>
                 <TabsContent value="maturity" className="mt-6">
-                  <FormField
-                    control={form.control}
-                    name="investmentAmount"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="flex items-center"><Banknote className="mr-2 h-4 w-4 text-primary" />Annual Investment</FormLabel>
-                        <FormControl>
-                          <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
-                        </FormControl>
-                        <FormDescription>Min: ₹500, Max: ₹1,50,000. Monthly max: ₹12,500.</FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                 {frequency === 'yearly' ? (
+                    <FormField
+                      control={form.control}
+                      name="investmentAmount"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="flex items-center"><Banknote className="mr-2 h-4 w-4 text-primary" />Annual Investment</FormLabel>
+                          <FormControl>
+                            <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
+                          </FormControl>
+                          <FormDescription>Min: ₹500, Max: ₹1,50,000.</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  ) : (
+                    <FormField
+                      control={form.control}
+                      name="monthlyInvestment"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="flex items-center"><Banknote className="mr-2 h-4 w-4 text-primary" />Monthly Investment</FormLabel>
+                          <FormControl>
+                            <Input type="number" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || 0)} />
+                          </FormControl>
+                          <FormDescription>Min: ~₹42, Max: ₹12,500.</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  )}
                 </TabsContent>
                 <TabsContent value="goal" className="mt-6">
                   <FormField
@@ -125,7 +162,10 @@ export function CalculatorForm({ onSubmit }: CalculatorFormProps) {
               <FormLabel className="flex items-center"><Repeat className="mr-2 h-4 w-4 text-primary"/>Investment Frequency</FormLabel>
               <Tabs
                 value={field.value}
-                onValueChange={(value) => field.onChange(value as 'yearly' | 'monthly')}
+                onValueChange={(value) => {
+                    const newFreq = value as 'yearly' | 'monthly';
+                    field.onChange(newFreq);
+                }}
               >
                 <TabsList className="grid w-full grid-cols-2">
                   <TabsTrigger value="yearly">Yearly</TabsTrigger>
@@ -234,3 +274,5 @@ export function CalculatorForm({ onSubmit }: CalculatorFormProps) {
     </Form>
   );
 }
+
+    
