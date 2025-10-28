@@ -47,35 +47,25 @@ const calculateMaturity = (values: z.infer<typeof formSchema>, investment: numbe
       }
 
       let yearlyInterest = 0;
-      let yearOpeningBalance = openingBalance;
-      let yearEndBalance = yearOpeningBalance;
+      let yearEndBalance = openingBalance;
 
       if (frequency === 'monthly' && isContributionYear) {
         const monthlyInvestment = depositedThisYear / 12;
-        let monthOpeningBalance = yearOpeningBalance;
+        let balance = openingBalance;
         for (let month = 1; month <= 12; month++) {
-            let balanceForInterest = monthOpeningBalance;
+            let balanceForInterest = balance;
             if(investBefore5th){
                 balanceForInterest += monthlyInvestment;
             }
             const monthlyInterest = (balanceForInterest * (interestRate / 100)) / 12;
             yearlyInterest += monthlyInterest;
-            
-            if(!investBefore5th){
-                 balanceForInterest += monthlyInvestment;
-            }
-            monthOpeningBalance += monthlyInvestment;
+            balance += monthlyInvestment;
         }
-        yearEndBalance = monthOpeningBalance;
+        yearEndBalance = balance;
       } else {
-        const balanceForInterest = yearOpeningBalance + depositedThisYear;
+        const balanceForInterest = openingBalance + (isContributionYear ? depositedThisYear : 0);
         yearlyInterest = balanceForInterest * (interestRate / 100);
         yearEndBalance = balanceForInterest;
-      }
-      
-      if(year > 15 && extensionOption === 'without') {
-         yearlyInterest = yearOpeningBalance * (interestRate / 100);
-         yearEndBalance = yearOpeningBalance;
       }
 
       totalInvested += depositedThisYear;
