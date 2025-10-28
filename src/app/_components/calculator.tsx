@@ -25,10 +25,7 @@ export type CalculationResults = {
   requiredMonthlyInvestment?: number;
 };
 
-export function Calculator() {
-  const [results, setResults] = useState<CalculationResults | null>(null);
-
-  const calculatePpf = (values: z.infer<typeof formSchema>, investment: number): CalculationResults => {
+const calculateMaturity = (values: z.infer<typeof formSchema>, investment: number): CalculationResults => {
     const { tenure, interestRate, frequency, investBefore5th, extensionOption } = values;
     let openingBalance = 0;
     let totalInvested = 0;
@@ -45,35 +42,50 @@ export function Calculator() {
         isContributionYear = false;
       }
 
-      if(isContributionYear) {
+      if (isContributionYear) {
         depositedThisYear = Math.min(annualInvestment, 150000);
       }
 
       let yearlyInterest = 0;
+      let yearOpeningBalance = openingBalance;
+      let yearEndBalance = yearOpeningBalance;
 
       if (frequency === 'monthly' && isContributionYear) {
         const monthlyInvestment = depositedThisYear / 12;
-        let monthOpeningBalance = openingBalance;
+        let monthOpeningBalance = yearOpeningBalance;
         for (let month = 1; month <= 12; month++) {
-          const balanceForInterest = investBefore5th
-            ? monthOpeningBalance + monthlyInvestment
-            : monthOpeningBalance;
-          const monthlyInterest = (balanceForInterest * (interestRate / 100)) / 12;
-          yearlyInterest += monthlyInterest;
-          monthOpeningBalance += monthlyInvestment;
+            let balanceForInterest = monthOpeningBalance;
+            if(investBefore5th){
+                balanceForInterest += monthlyInvestment;
+            }
+            const monthlyInterest = (balanceForInterest * (interestRate / 100)) / 12;
+            yearlyInterest += monthlyInterest;
+            
+            if(!investBefore5th){
+                 balanceForInterest += monthlyInvestment;
+            }
+            monthOpeningBalance += monthlyInvestment;
         }
+        yearEndBalance = monthOpeningBalance;
       } else {
-        yearlyInterest = (openingBalance + (isContributionYear ? depositedThisYear : 0)) * (interestRate / 100);
+        const balanceForInterest = yearOpeningBalance + depositedThisYear;
+        yearlyInterest = balanceForInterest * (interestRate / 100);
+        yearEndBalance = balanceForInterest;
+      }
+      
+      if(year > 15 && extensionOption === 'without') {
+         yearlyInterest = yearOpeningBalance * (interestRate / 100);
+         yearEndBalance = yearOpeningBalance;
       }
 
-      totalInvested += isContributionYear ? depositedThisYear : 0;
+      totalInvested += depositedThisYear;
       totalInterest += yearlyInterest;
-      const closingBalance = openingBalance + (isContributionYear ? depositedThisYear : 0) + yearlyInterest;
+      const closingBalance = yearEndBalance + yearlyInterest;
 
       yearWiseDetails.push({
         year,
         openingBalance: Math.round(openingBalance),
-        deposited: Math.round(isContributionYear ? depositedThisYear : 0),
+        deposited: Math.round(depositedThisYear),
         interest: Math.round(yearlyInterest),
         closingBalance: Math.round(closingBalance),
       });
@@ -87,44 +99,50 @@ export function Calculator() {
       maturityAmount: Math.round(openingBalance),
       yearWiseDetails,
     };
-  };
+};
+
+export function Calculator() {
+  const [results, setResults] = useState<CalculationResults | null>(null);
   
   const handleCalculate = (values: z.infer<typeof formSchema>) => {
     if (values.calculationMode === 'goal') {
       const isMonthly = values.frequency === 'monthly';
-      let low = isMonthly ? 42 : 500;
+      let low = 0;
       let high = isMonthly ? 12500 : 150000;
-      let requiredInvestment = 0;
+      let requiredInvestment = high;
       let finalResults: CalculationResults | null = null;
 
-      for (let i = 0; i < 50; i++) { // 50 iterations for precision
-        const mid = (low + high) / 2;
-        
-        const currentResults = calculatePpf(values, mid);
-        finalResults = currentResults; // Store latest result
-
-        if (Math.abs(currentResults.maturityAmount - values.targetAmount) < 100) {
-          requiredInvestment = mid;
-          break;
-        } else if (currentResults.maturityAmount < values.targetAmount) {
-          low = mid;
-        } else {
-          high = mid;
+      // Check if target is achievable with max investment
+      const maxInvestmentResults = calculateMaturity(values, high);
+      if (maxInvestmentResults.maturityAmount < values.targetAmount) {
+          finalResults = maxInvestmentResults;
+          requiredInvestment = high;
+      } else {
+        for (let i = 0; i < 50; i++) { // 50 iterations for precision
+          const mid = (low + high) / 2;
+          const currentResults = calculateMaturity(values, mid);
+          
+          if (currentResults.maturityAmount >= values.targetAmount) {
+            requiredInvestment = mid;
+            finalResults = currentResults;
+            high = mid;
+          } else {
+            low = mid;
+          }
         }
-        requiredInvestment = mid;
       }
       
       if(finalResults) {
         if(isMonthly) {
-            setResults({ ...finalResults, requiredMonthlyInvestment: Math.round(requiredInvestment) });
+            setResults({ ...finalResults, requiredMonthlyInvestment: Math.ceil(requiredInvestment) });
         } else {
-            setResults({ ...finalResults, requiredAnnualInvestment: Math.round(requiredInvestment) });
+            setResults({ ...finalResults, requiredAnnualInvestment: Math.ceil(requiredInvestment) });
         }
       }
 
     } else {
       const investment = values.frequency === 'yearly' ? values.investmentAmount : values.monthlyInvestment;
-      const result = calculatePpf(values, investment);
+      const result = calculateMaturity(values, investment);
       setResults(result);
     }
   };
@@ -156,5 +174,3 @@ export function Calculator() {
     </section>
   );
 }
-
-    
