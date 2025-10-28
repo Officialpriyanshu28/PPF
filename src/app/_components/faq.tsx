@@ -188,16 +188,16 @@ export function Faq() {
         )
     },
     {
-        question: 'क्या पीपीएफ 2024 के लिए एक अच्छा निवेश विकल्प है?',
-        answer: 'हां। अपने संप्रभु समर्थन, ईईई कर की स्थिति और प्रतिस्पर्धी पीपीएफ ब्याज दर के कारण, यह भारत में सबसे सुरक्षित और सबसे विश्वसनीय दीर्घकालिक बचत विकल्पों में से एक बना हुआ है।',
+      question: 'क्या पीपीएफ 2024 के लिए एक अच्छा निवेश विकल्प है?',
+      answer: 'हां। अपने संप्रभु समर्थन, ईईई कर की स्थिति और प्रतिस्पर्धी पीपीएफ ब्याज दर के कारण, यह भारत में सबसे सुरक्षित और सबसे विश्वसनीय दीर्घकालिक बचत विकल्पों में से एक बना हुआ है।',
     },
     {
-        question: 'क्या मैं अपने नाबालिग बच्चे के नाम पर पी. पी. एफ. खाता खोल सकता हूँ?',
-        answer: 'हां, एक अभिभावक नाबालिग में खाता खोल सकता है। लेकिन ₹ 1.5 लाख की संयुक्त वार्षिक योगदान सीमा माता-पिता और बच्चे दोनों के खातों के लिए लागू है।',
+      question: 'क्या मैं अपने नाबालिग बच्चे के नाम पर पी. पी. एफ. खाता खोल सकता हूँ?',
+      answer: 'हां, एक अभिभावक नाबालिग में खाता खोल सकता है। लेकिन ₹ 1.5 लाख की संयुक्त वार्षिक योगदान सीमा माता-पिता और बच्चे दोनों के खातों के लिए लागू है।',
     },
     {
-        question: 'पीपीएफ ब्याज दर कितनी बार बदलती है?',
-        answer: 'वित्त मंत्रालय द्वारा ब्याज दर की जांच और घोषणा तिमाही आधार पर की जाती है।',
+      question: 'पीपीएफ ब्याज दर कितनी बार बदलती है?',
+      answer: 'वित्त मंत्रालय द्वारा ब्याज दर की जांच और घोषणा तिमाही आधार पर की जाती है।',
     },
     {
         question: 'क्या पूरी पीपीएफ परिपक्वता राशि कर से मुक्त है?',
@@ -241,12 +241,6 @@ export function Faq() {
               </AccordionItem>
               ))}
           </Accordion>
-          <div className="mt-8 text-center">
-              <h3 className="font-headline text-2xl font-bold">Conclusion</h3>
-              <p className="mt-2 text-muted-foreground">
-              The Public Provident Fund is an anchor of prudent, tax-saving financial planning in India. With our powerful yet easy-to-use PPF Calculator, you are not just making a guesswork estimate of returns; you are designing your financial future. Start your PPF Calculation process today and watch your money multiply in the years to come!
-              </p>
-          </div>
 
           <div className="mt-16">
             <div className="text-center">
@@ -276,12 +270,18 @@ export function Faq() {
                 </AccordionItem>
                 ))}
             </Accordion>
-            <div className="mt-8 text-center">
-                <h3 className="font-headline text-2xl font-bold">निष्कर्ष</h3>
-                <p className="mt-2 text-muted-foreground">
-                सार्वजनिक भविष्य निधि भारत में विवेकपूर्ण, कर-बचत वित्तीय योजना का एक आधार है। हमारे शक्तिशाली लेकिन उपयोग में आसान पीपीएफ कैलकुलेटर के साथ, आप केवल रिटर्न का अनुमान नहीं लगा रहे हैं; आप अपने वित्तीय भविष्य को डिजाइन कर रहे हैं। अपनी पी. पी. एफ. गणना प्रक्रिया आज से शुरू करें और आने वाले वर्षों में अपने पैसे को गुणा करते हुए देखें!
-                </p>
-            </div>
+          </div>
+          <div className="mt-16 text-center">
+              <h3 className="font-headline text-2xl font-bold">Conclusion</h3>
+              <p className="mt-2 text-muted-foreground">
+              The Public Provident Fund is an anchor of prudent, tax-saving financial planning in India. With our powerful yet easy-to-use PPF Calculator, you are not just making a guesswork estimate of returns; you are designing your financial future. Start your PPF Calculation process today and watch your money multiply in the years to come!
+              </p>
+          </div>
+          <div className="mt-8 text-center">
+              <h3 className="font-headline text-2xl font-bold">निष्कर्ष</h3>
+              <p className="mt-2 text-muted-foreground">
+              सार्वजनिक भविष्य निधि भारत में विवेकपूर्ण, कर-बचत वित्तीय योजना का एक आधार है। हमारे शक्तिशाली लेकिन उपयोग में आसान पीपीएफ कैलकुलेटर के साथ, आप केवल रिटर्न का अनुमान नहीं लगा रहे हैं; आप अपने वित्तीय भविष्य को डिजाइन कर रहे हैं। अपनी पी. पी. एफ. गणना प्रक्रिया आज से शुरू करें और आने वाले वर्षों में अपने पैसे को गुणा करते हुए देखें!
+              </p>
           </div>
         </div>
       </div>
