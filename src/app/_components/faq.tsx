@@ -91,31 +91,6 @@ export function Faq() {
               ))}
           </Accordion>
 
-          <div className="mt-16">
-            <div className="text-center">
-                <h2 className="mt-4 text-center font-headline text-3xl font-bold">
-                अक्सर पूछे जाने वाले प्रश्न
-                </h2>
-                <p className="mt-2 text-muted-foreground">
-                पीपीएफ के बारे में सामान्य प्रश्नों के उत्तर प्राप्त करें।
-                </p>
-            </div>
-            
-            <Accordion type="single" collapsible className="mt-8 w-full">
-                {faqsHindi.map((faq, index) => (
-                <AccordionItem value={`item-hindi-${index}`} key={index}>
-                    <AccordionTrigger className="text-left font-semibold hover:no-underline">
-                    {faq.question}
-                    </AccordionTrigger>
-                    <AccordionContent className="space-y-4 text-base text-muted-foreground">
-                        {faq.answer && <p className="whitespace-pre-line">{faq.answer}</p>}
-                        {faq.content}
-                    </AccordionContent>
-                </AccordionItem>
-                ))}
-            </Accordion>
-          </div>
-
           <div className="mt-16 prose max-w-none prose-h3:font-headline prose-h3:text-2xl prose-h3:font-bold prose-p:text-muted-foreground prose-strong:text-foreground">
             <h3>PPF Calculator: Tap on your investment potential in one click</h3>
             <p>
@@ -158,39 +133,48 @@ export function Faq() {
                     </TableRow>
                 </TableBody>
             </Table>
-            
-            <h4 className='mt-4'>The Golden Rule for Maximizing PPF Interest: The 5th of the Month Rule</h4>
-            <p>This is the single most important fact that distinguishes a good calculator from an excellent calculator. The interest on your PPF account is calculated on the lowest balance available between the 5th day and the last day of the month.</p>
-            <ul className="list-disc pl-5 space-y-2">
-                <li><strong>Returns Maximized:</strong> If you deposit your monthly deposit (or your yearly deposit) on or before the 5th of April (for a full year) or on or before the 5th of each month (for monthly deposits), the deposit earns interest for the whole month.</li>
-                <li>Deposits received after the 5th will only qualify from the next month for the interest calculation.</li>
-            </ul>
-
-            <h4>Investigating Post-Maturity Options</h4>
-            <p>Once the initial 15-year period ends, your PPF account does not automatically close. You have three easy options:</p>
-             <ul className="list-disc pl-5 space-y-2">
-                <li><strong>Extension with Contribution:</strong> Extend the account for a block of 5 years and continue contributing till the ₹1.5 Lakh limit every year.</li>
-                <li><strong>Extension Without Contribution:</strong> Extend the account for a block of 5 years without adding any more contributions. Your current balance will keep earning interest.</li>
-            </ul>
-            <p>Compare the returns from Option 2 and Option 3 using our tool to make the right decision for your next block of finances.</p>
           </div>
 
-          <div className="mt-16 prose max-w-none prose-h3:font-headline prose-h3:text-2xl prose-h3:font-bold prose-p:text-muted-foreground prose-strong:text-foreground">
-            <h3>पी. पी. एफ. कैलकुलेटरः एक क्लिक पर अपने निवेश की क्षमता पर टैप करें</h3>
+          <div className="mt-16">
+            <div className="text-center">
+                <h2 className="mt-4 text-center font-headline text-3xl font-bold">
+                अक्सर पूछे जाने वाले प्रश्न
+                </h2>
+                <p className="mt-2 text-muted-foreground">
+                पीपीएफ के बारे में सामान्य प्रश्नों के उत्तर प्राप्त करें।
+                </p>
+            </div>
+            <Accordion type="single" collapsible className="mt-8 w-full">
+                {faqsHindi.map((faq, index) => (
+                <AccordionItem value={`item-hindi-${index}`} key={index}>
+                    <AccordionTrigger className="text-left font-semibold hover:no-underline">
+                    {faq.question}
+                    </AccordionTrigger>
+                    <AccordionContent className="space-y-4 text-base text-muted-foreground">
+                        {faq.answer && <p className="whitespace-pre-line">{faq.answer}</p>}
+                        {faq.content}
+                    </AccordionContent>
+                </AccordionItem>
+                ))}
+            </Accordion>
+          </div>
+          
+           <div className="mt-16 prose max-w-none prose-h3:font-headline prose-h3:text-2xl prose-h3:font-bold prose-p:text-muted-foreground prose-strong:text-foreground">
+            <h3>पी. पी. एफ. कैलकुलेटरः एक क्लिक पर अपने निवेश की जाने करें</h3>
             <p>
-                क्या आप भारत में एक सुरक्षित, सरकार द्वारा गारंटीकृत और कर-मुक्त निवेश वाहन में निवेश करना चाहते हैं? सार्वजनिक भविष्य निधि (पी. पी. एफ.) आमतौर पर चतुर निवेशकों के बीच पसंदीदा है। लेकिन वास्तविक चुनौती यह गणना करना है कि आवश्यक 15 साल की अवधि में आपकी बचत कितनी बढ़ेगी। यही वह जगह है जहाँ हमारा परिष्कृत पीपीएफ कैलकुलेटर इंडिया सहायक है! हमारा ऑनलाइन पी. पी. एफ. कैलकुलेटर आपके लिए कठिन चक्रवृद्धि ब्याज की गणना को आसान बना देगा, जो आपको भविष्य में आप कितने अमीर होंगे, इसकी साल-दर-साल स्पष्ट तस्वीर प्रस्तुत करेगा।
+            क्या आप भारत में एक सुरक्षित, सरकार द्वारा गारंटी प्राप्त और कर-मुक्त निवेश गाड़ी में निवेश करना चाहते हैं? सार्वजनिक भविष्य निधि (पी. पी. एफ.) आमतौर पर समझदर निवेशकों के बीच पसंदीदा है। लेकिन वास्तविक चुनौती से यह जानना है कि आवश्यक 15 साल की समय में आपकी बचत कितनी बढ़ेगी। यही वह जगह है जहाँ हमारा पीपीएफ कैलकुलेटर इंडिया में सहायक है! हमारा ऑनलाइन पी. पी. एफ. कैलकुलेटर आपके लिए कठिन चक्रवृद्धि ब्याज की गणना को आसान बना देगा, जो आपको भविष्य में आप कितने अमीर होंगे, इसकी साल-दर-साल स्पष्ट करेगा।
             </p>
 
             <h4>पीपीएफ निवेश कैलकुलेटर की आवश्यकता क्यों है?</h4>
-            <p>पीपीएफ योजना एक दीर्घकालिक निवेश है, जो कम से कम 15 वर्षों के लिए चक्रवृद्धि ब्याज पर बढ़ता है। इतने लंबे समय तक हाथ से की गई गणनाओं का उपयोग करना व्यर्थ और त्रुटि-प्रवण है। एक विशेष पी. पी. एफ. उपकरण का उपयोग करने के महत्वपूर्ण लाभ हैं:</p>
+            <p>पीपीएफ योजना एक लंबे समय का निवेश है, जो कम से कम 15 वर्षों के लिए चक्रवृद्धि ब्याज पर बढ़ता है। इतने लंबे समय तक हाथ से की गई गणनाओं का उपयोग करना बेकार और गलत हो सकता है। एक विशेष पी. पी. एफ. उपकरण का उपयोग करने के बहुत लाभ हैंः</p>
             <ul className="list-disc pl-5 space-y-2">
-                <li><strong>लक्ष्य निर्धारण:</strong> यह आपके निवेश को उलटने में आपकी सहायता करता है। एक वित्तीय लक्ष्य दर्ज करें (e.g., सेवानिवृत्ति कोष के रूप में ₹50 लाख) और पता करें कि आपको प्रति वर्ष कितना निवेश करना चाहिए।</li>
-                <li><strong>सटीकता और स्पष्टता:</strong> यह आपको वर्तमान पीपीएफ ब्याज दर (जिसकी समीक्षा सरकार द्वारा तिमाही आधार पर की जाती है) को ध्यान में रखते हुए आपकी पीपीएफ परिपक्वता राशि का सटीक अनुमान देता है।</li>
-                <li><strong>चक्रवृद्धि की कल्पना:</strong> वर्षवार विवरण बनाकर, आप अपने लिए चक्रवृद्धि के अभूतपूर्व प्रभाव को देख सकते हैं-आपका ब्याज ब्याज कैसे अर्जित करता है, जो बदले में और भी अधिक ब्याज अर्जित करता है, और इसी तरह।</li>
+                <li><strong>लक्ष्य निर्धारणः</strong> यह आपके निवेश को उलटने में आपकी सहायता करेगा है। एक वित्तीय लक्ष्य दर्ज करें (e.g., सेवानिवृत्ति कोष के रूप में ₹50 लाख) और पता करें कि आपको हर वर्ष कितना निवेश करना चाहिए।</li>
+                <li><strong>सही और स्पष्ट :</strong> यह आपको वर्तमान पीपीएफ ब्याज दर (जिसकी समीक्षा सरकार द्वारा तिमाही आधार पर की जाती है) को ध्यान में रखते हुए आपकी पीपीएफ हुआ राशि का सही अनुमान देता है।</li>
+                <li><strong>चक्रवृद्धि का अनुमान:</strong> वर्ष का लिस्ट बनाकर, आप अपने लिए चक्रवृद्धि के प्रभाव को पहेले से ही को देखा सकते हैं-आपका ब्याज कैसे प्राप्त करता है, जो बदले में और भी अधिक ब्याज प्राप्त करता है, और इसी तरह।</li>
             </ul>
 
-            <h4>पी. पी. एफ. गणना के तंत्रः प्रमुख नियम जिन्हें आपको जानना आवश्यक है</h4>
-            <p>हमारे पीपीएफ ब्याज गणना उपकरण से सबसे सटीक उत्तर प्राप्त करने के लिए, योजना की मौलिक संरचना को जानना महत्वपूर्ण हैः</p>
+            <h4>पी. पी. एफ. गणना के तंत्रः प्रमुख नियम जिन्हें आपको जानना जरूरी है</h4>
+            <p>हमारे पीपीएफ ब्याज गणना उपकरण से सबसे सही उत्तर प्राप्त करने के लिए, योजना की मौलिक संरचना को जानना महत्वपूर्ण हैः</p>
             <Table>
                 <TableHeader>
                     <TableRow>
@@ -213,23 +197,22 @@ export function Faq() {
                     </TableRow>
                     <TableRow>
                         <TableCell>लॉक-इन</TableCell>
-                        <TableCell>पैसा 15 साल के लिए बंद रहता है लेकिन 7वें वर्ष के बाद आंशिक निकासी संभव है।</TableCell>
+                        <TableCell>पैसा 15 साल के लिए बंद रहता है लेकिन 7वें वर्ष के बाद कितना निकासी संभव है।</TableCell>
                     </TableRow>
                 </TableBody>
             </Table>
             
-            <h4 className='mt-4'>पी. पी. एफ. ब्याज को अधिकतम करने के लिए स्वर्ण नियमः महीने के नियम का पाँचवाँ</h4>
-            <p>यह एकमात्र सबसे महत्वपूर्ण तथ्य है जो एक अच्छे कैलकुलेटर को एक उत्कृष्ट कैलकुलेटर से अलग करता है। आपके पीपीएफ खाते पर ब्याज की गणना 5वें दिन और महीने के अंतिम दिन के बीच उपलब्ध सबसे कम शेष राशि पर की जाती है।</p>
-            <ul className="list-disc pl-5 space-y-2">
-                <li><strong>अधिकतम रिटर्न:</strong> यदि आप अपनी मासिक जमा (या अपनी वार्षिक जमा) 5 अप्रैल को या उससे पहले (पूरे वर्ष के लिए) या प्रत्येक महीने की 5 तारीख को या उससे पहले (मासिक जमा के लिए) जमा करते हैं तो जमा पूरे महीने के लिए ब्याज अर्जित करता है।</li>
-                <li>5 तारीख के बाद प्राप्त जमा केवल अगले महीने से ब्याज गणना के लिए योग्य होंगे।</li>
-            </ul>
+            <h4 className="mt-4">पी. पी. एफ. ब्याज को अधिकतम करने के लिए नियमः महीने के नियम का पाँचवाँ</h4>
+            <p>यह एक ही सबसे महत्वपूर्ण बात है जो एक अच्छे कैलकुलेटर को एक उत्कृष्ट कैलकुलेटर से अलग करता है। आपके पीपीएफ खाते पर ब्याज की गणना 5 वें दिन और महीने के अंतिम दिन के बीच उपलब्ध सबसे कम शेष राशि पर की जाती है।</p>
 
-            <h4>परिपक्वता के बाद के विकल्पों की जांच करना</h4>
-            <p>एक बार प्रारंभिक 15 साल की अवधि समाप्त होने के बाद, आपका पीपीएफ खाता स्वचालित रूप से बंद नहीं होता है। आपके पास तीन आसान विकल्प हैं:</p>
-             <ul className="list-disc pl-5 space-y-2">
-                <li><strong>योगदान के साथ विस्तार:</strong> खाते को 5 साल के ब्लॉक के लिए बढ़ाएं और हर साल 1.5 लाख रुपये की सीमा तक योगदान करना जारी रखें।</li>
-                <li><strong>योगदान के बिना विस्तार:</strong> बिना किसी और योगदान को जोड़े खाते को 5 साल के ब्लॉक के लिए बढ़ाएं। आपकी वर्तमान शेष राशि ब्याज अर्जित करती रहेगी।</li>
+            <h5 className="font-bold">जादा से जादा रिटर्नः</h5>
+            <p>यदि आप अपनी मासिक जमा (या अपनी वार्षिक जमा) 5 अप्रैल को या उससे पहले (पूरे वर्ष के लिए) या प्रत्येक महीने की 5 तारीख को या उससे पहले (मासिक जमा के लिए) जमा करते हैं तो जमा पूरे महीने के लिए ब्याज प्राप्त करता है। 5 तारीख के बाद प्राप्त जमा केवल अगले महीने से ब्याज गणना के लिए योग्य होंगे। हमारे ऑनलाइन पीपीएफ कैलकुलेटर में भी इस आदान-प्रदान पर विचार करने के लिए एक प्रावधान होना चाहिए, जो आपको आपकी पूरी आय की अत्यधिक अनुकूलित गणना प्रदान करता है।</p>
+
+            <h4 className="mt-4">परिपक्वता के बाद के विकल्पों की जांच करना</h4>
+            <p>एक बार प्रारंभिक 15 साल की अवधि समाप्त होने के बाद, आपका पीपीएफ खाता स्वचालित रूप से बंद नहीं होता है। आपके पास तीन आसान विकल्प हैंः</p>
+            <ul className="list-disc pl-5 space-y-2">
+                <li><strong>योगदान के साथ विस्तारः</strong> खाते को 5 साल के ब्लॉक के लिए बढ़ाएं और हर साल 1.5 लाख रुपये की सीमा तक योगदान करना जारी रखें।</li>
+                <li><strong>योगदान के बिना विस्तारः</strong> बिना किसी और योगदान को जोड़े खाते को 5 साल के ब्लॉक के लिए बढ़ाएं। आपकी वर्तमान शेष राशि ब्याज प्राप्त करती रहेगी।</li>
             </ul>
             <p>अपने अगले वित्त खंड के लिए सही निर्णय लेने के लिए हमारे उपकरण का उपयोग करके विकल्प 2 और विकल्प 3 से रिटर्न की तुलना करें।</p>
           </div>
@@ -240,6 +223,7 @@ export function Faq() {
               The Public Provident Fund is an anchor of prudent, tax-saving financial planning in India. With our powerful yet easy-to-use PPF Calculator, you are not just making a guesswork estimate of returns; you are designing your financial future. Start your PPF Calculation process today and watch your money multiply in the years to come!
               </p>
           </div>
+
           <div className="mt-8 text-center">
               <h3 className="font-headline text-2xl font-bold">निष्कर्ष</h3>
               <p className="mt-2 text-muted-foreground">
@@ -251,5 +235,3 @@ export function Faq() {
     </section>
   );
 }
-
-    
