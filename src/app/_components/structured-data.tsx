@@ -8,40 +8,44 @@ import React from 'react';
 
 const faqData = [
     {
-      question: 'Why is a PPF Investment Calculator Needed?',
-      answer: 'A PPF Calculator helps in goal setting, provides accuracy in estimating maturity amount, and visualizes the power of compounding for your long-term PPF investment.'
-    },
-    {
-      question: 'What are the key rules for PPF calculation?',
-      answer: 'Key PPF rules include a minimum tenure of 15 years, annual contribution limits between ₹500 and ₹1,50,000, and an Exempt-Exempt-Exempt (EEE) tax status. Partial withdrawal is possible after the 7th year.'
-    },
-    {
-      question: 'What is the 5th of the Month Rule for maximizing PPF interest?',
-      answer: 'To maximize interest, you should deposit your contribution on or before the 5th of the month. The interest for a month is calculated on the lowest balance between the 5th and the last day.'
-    },
-    {
-      question: 'What are the options after PPF account maturity?',
-      answer: 'After 15 years, you can extend the account in 5-year blocks, either with fresh contributions or without. Your balance continues to earn interest in both cases.'
-    },
-    {
       question: 'Is PPF a good investment choice for 2024?',
-      answer: 'Yes, with its sovereign backing, EEE tax status, and competitive interest rate, PPF remains one of the safest and most reliable long-term savings options in India.'
+      answer: 'Yes. Due to its sovereign support, EEE tax status, and competitive PPF Interest Rate, it remains one of the safest and most reliable long-term savings options in India.',
     },
     {
-      question: 'Can I open a PPF account in my minor child\'s name?',
-      answer: 'Yes, a guardian can open an account for a minor, but the combined annual contribution limit of ₹1.5 Lakh applies to both the parent and child accounts together.'
+      question: "Can I open a PPF account in my minor child's name?",
+      answer: "Yes, a guardian can open an account in a minor. But the joint annual contribution limit of ₹1.5 Lakh is applicable for both the parent and child accounts.",
     },
     {
       question: 'How frequently does the PPF Interest Rate change?',
-      answer: 'The PPF interest rate is reviewed and announced quarterly by the Ministry of Finance.'
+      answer: 'The interest rate is examined and announced quarterly by the Ministry of Finance.',
     },
     {
-      question: 'Is the entire PPF Maturity Amount exempt from tax?',
-      answer: 'Yes, the entire maturity amount, including the principal and the accumulated interest, is completely tax-exempt.'
+        question: 'Is the entire PPF Maturity Amount exempt from tax?',
+        answer: 'Yes. PPF gets the maximum advantage here. The entire maturity amount, including interest, is tax-exempt.',
     },
     {
-      question: 'What happens if I miss the minimum annual contribution of ₹500?',
-      answer: 'The account becomes \'discontinued\'. To reactivate it, you must pay a penalty of ₹50 for each defaulted year, plus the minimum contribution of ₹500 for each of those years.'
+        question: 'What happens if I miss the minimum annual contribution of ₹500?',
+        answer: "Your account is 'discontinued.' You have to pay a penalty of ₹50 for every defaulted year, along with the minimum of ₹500 contribution for defaulted years, in order to restore it.",
+    },
+    {
+      question: 'क्या पीपीएफ 2024 के लिए एक अच्छा निवेश विकल्प है?',
+      answer: 'हां। अपने संप्रभु समर्थन, ईईई कर की स्थिति और प्रतिस्पर्धी पीपीएफ ब्याज दर के कारण, यह भारत में सबसे सुरक्षित और सबसे विश्वसनीय दीर्घकालिक बचत विकल्पों में से एक बना हुआ है।',
+    },
+    {
+      question: 'क्या मैं अपने नाबालिग बच्चे के नाम पर पी. पी. एफ. खाता खोल सकता हूँ?',
+      answer: 'हां, एक अभिभावक नाबालिग में खाता खोल सकता है। लेकिन ₹ 1.5 लाख की संयुक्त वार्षिक योगदान सीमा माता-पिता और बच्चे दोनों के खातों के लिए लागू है।',
+    },
+    {
+      question: 'पीपीएफ ब्याज दर कितनी बार बदलती है?',
+      answer: 'वित्त मंत्रालय द्वारा ब्याज दर की जांच और घोषणा तिमाही आधार पर की जाती है।',
+    },
+    {
+        question: 'क्या पूरी पीपीएफ परिपक्वता राशि कर से मुक्त है?',
+        answer: 'हां। पीपीएफ को यहां सबसे अधिक लाभ मिलता है। ब्याज सहित पूरी परिपक्वता राशि कर-मुक्त है।',
+    },
+    {
+        question: 'अगर मैं ₹500 का न्यूनतम वार्षिक योगदान नहीं देता तो क्या होगा?',
+        answer: 'आपका खाता बंद कर दिया गया है। इसे बहाल करने के लिए आपको प्रत्येक चूक किए गए वर्ष के लिए ₹50 का जुर्माना देना होगा, साथ ही चूक किए गए वर्षों के लिए न्यूनतम ₹500 का योगदान देना होगा।',
     }
 ];
 
@@ -71,3 +75,4 @@ export function StructuredData() {
     />
   );
 }
+
