@@ -118,7 +118,7 @@ export function Faq() {
         question: 'पीपीएफ निवेश कैलकुलेटर की आवश्यकता क्यों है?',
         content: (
             <div className="space-y-4">
-                <p>पीपीएफ योजना एक दीर्घकालिक निवेश है, जो कम से कम 15 वर्षों के लिए चक्रवृद्धि ब्याज पर बढ़ता है। इतने लंबे समय तक हाथ से की गई गणनाओं का उपयोग करना व्यर्थ और त्रुटि-प्रवण है। एक विशेष पी. पी. एफ. उपकरण का उपयोग करने के महत्वपूर्ण लाभ हैं:</p>
+                <p>पीपीएफ योजना एक दीर्घकालिक निवेश है, जो कम से-कम 15 वर्षों के लिए चक्रवृद्धि ब्याज पर बढ़ता है। इतने लंबे समय तक हाथ से की गई गणनाओं का उपयोग करना व्यर्थ और त्रुटि-प्रवण है। एक विशेष पी. पी. एफ. उपकरण का उपयोग करने के महत्वपूर्ण लाभ हैं:</p>
                 <ul className="list-disc pl-5 space-y-2">
                     <li><strong>लक्ष्य निर्धारण:</strong> यह आपके निवेश को उलटने में आपकी सहायता करता है। एक वित्तीय लक्ष्य दर्ज करें (e.g., सेवानिवृत्ति कोष के रूप में ₹50 लाख) और पता करें कि आपको प्रति वर्ष कितना निवेश करना चाहिए।</li>
                     <li><strong>सटीकता और स्पष्टता:</strong> यह आपको वर्तमान पीपीएफ ब्याज दर (जिसकी समीक्षा सरकार द्वारा तिमाही आधार पर की जाती है) को ध्यान में रखते हुए आपकी पीपीएफ परिपक्वता राशि का सटीक अनुमान देता है।</li>
@@ -222,9 +222,9 @@ export function Faq() {
               Get answers to common questions about PPF.
             </p>
           </div>
-          <div className="mt-8">
-              <h3 className="font-headline text-2xl font-bold">PPF Calculator: Tap the Potential of Your Investment at a Click</h3>
-              <p className="mt-2 text-muted-foreground">
+          <div className="mt-8 prose max-w-none prose-h3:font-headline prose-h3:text-2xl prose-h3:font-bold prose-p:text-muted-foreground prose-strong:text-foreground">
+              <h3>PPF Calculator: Tap the Potential of Your Investment at a Click</h3>
+              <p>
                   Do you want to invest in a secure, government-guaranteed, and tax-free investment vehicle in India? The Public Provident Fund (PPF) is usually the favorite among astute investors. But the actual challenge is to calculate precisely the amount your savings will increase in the required 15-year period. That is where our sophisticated PPF Calculator India is helpful! Our Online PPF Calculator will make difficult compound interest calculations easy for you, presenting you with a clear year-by-year picture of how wealthy you will be in the future.
               </p>
           </div>
@@ -251,9 +251,9 @@ export function Faq() {
                 पीपीएफ के बारे में सामान्य प्रश्नों के उत्तर प्राप्त करें।
                 </p>
             </div>
-            <div className="mt-8">
-                <h3 className="font-headline text-2xl font-bold">पी. पी. एफ. कैलकुलेटरः एक क्लिक पर अपने निवेश की क्षमता पर टैप करें</h3>
-                <p className="mt-2 text-muted-foreground">
+            <div className="mt-8 prose max-w-none prose-h3:font-headline prose-h3:text-2xl prose-h3:font-bold prose-p:text-muted-foreground prose-strong:text-foreground">
+                <h3>पी. पी. एफ. कैलकुलेटरः एक क्लिक पर अपने निवेश की क्षमता पर टैप करें</h3>
+                <p>
                 क्या आप भारत में एक सुरक्षित, सरकार द्वारा गारंटीकृत और कर-मुक्त निवेश वाहन में निवेश करना चाहते हैं? सार्वजनिक भविष्य निधि (पी. पी. एफ.) आमतौर पर चतुर निवेशकों के बीच पसंदीदा है। लेकिन वास्तविक चुनौती यह गणना करना है कि आवश्यक 15 साल की अवधि में आपकी बचत कितनी बढ़ेगी। यही वह जगह है जहाँ हमारा परिष्कृत पीपीएफ कैलकुलेटर इंडिया सहायक है! हमारा ऑनलाइन पी. पी. एफ. कैलकुलेटर आपके लिए कठिन चक्रवृद्धि ब्याज की गणना को आसान बना देगा, जो आपको भविष्य में आप कितने अमीर होंगे, इसकी साल-दर-साल स्पष्ट तस्वीर प्रस्तुत करेगा।
                 </p>
             </div>
@@ -288,3 +288,5 @@ export function Faq() {
     </section>
   );
 }
+
+    
